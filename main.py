@@ -10,17 +10,18 @@ import sys
 OUTPUT_PATH = "/output/entry.txt"
 
 FORTUNE = (
-    "When the feed never sleeps, keep one quiet hour that is yours."
+    "When the feed never sleeps, keep one thought that is wholly your own."
 )
 
 
 def main() -> int:
-    text = FORTUNE
-    data = text.encode("utf-8")
+    text = FORTUNE.strip()
+    if not text:
+        print("error: empty fortune", file=sys.stderr)
+        return 1
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "wb") as fh:
-        fh.write(data)
-    sys.stdout.write(text + "\n")
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
     return 0
 
 
