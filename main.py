@@ -10,18 +10,19 @@ import sys
 OUTPUT_PATH = "/output/entry.txt"
 
 FORTUNE = (
-    "When the feed never sleeps, keep one thought that is wholly your own."
+    "The screen will ask you to hurry; the wise answer is to let one true thing "
+    "finish before the next begins."
 )
 
 
 def main() -> int:
     text = FORTUNE.strip()
     if not text:
-        print("error: empty fortune", file=sys.stderr)
+        print("no fortune written", file=sys.stderr)
         return 1
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(text)
+        fh.write(text + "\n")
     return 0
 
 
