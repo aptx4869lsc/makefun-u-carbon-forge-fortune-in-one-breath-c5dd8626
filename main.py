@@ -9,24 +9,28 @@ import sys
 
 OUTPUT_PATH = "/output/entry.txt"
 
-
-def build_fortune() -> str:
-    """Return the fortune line for a person living in 2026."""
-    return (
-        "Let the notification wait; the moment you reach for it is already gone."
-    )
+FORTUNE = (
+    "Let the notification wait; the moment you choose to answer it is yours."
+)
 
 
 def main() -> int:
-    text = build_fortune()
-    if not text or not text.strip():
-        sys.stderr.write("empty fortune\n")
+    text = FORTUNE
+    if len(text) < 1 or len(text) > 80:
+        sys.stderr.write("fortune length out of range\n")
         return 1
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as fh:
-        fh.write(text)
+    if text.strip() == "":
+        sys.stderr.write("fortune is only white space\n")
+        return 1
+    data = text.encode("utf-8")
+    try:
+        with open(OUTPUT_PATH, "wb") as fh:
+            fh.write(data)
+    except OSError as exc:
+        sys.stderr.write("cannot write output: %s\n" % exc)
+        return 1
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())
