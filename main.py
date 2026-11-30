@@ -10,27 +10,21 @@ import sys
 OUTPUT_PATH = "/output/entry.txt"
 
 FORTUNE = (
-    "Let the notification wait; the moment you choose to answer it is yours."
+    "In a year of endless feeds, the quietest hour you keep is the one "
+    "that keeps you."
 )
 
 
 def main() -> int:
-    text = FORTUNE
-    if len(text) < 1 or len(text) > 80:
-        sys.stderr.write("fortune length out of range\n")
+    text = FORTUNE.strip()
+    if not text:
+        sys.stderr.write("empty fortune\n")
         return 1
-    if text.strip() == "":
-        sys.stderr.write("fortune is only white space\n")
-        return 1
-    data = text.encode("utf-8")
-    try:
-        with open(OUTPUT_PATH, "wb") as fh:
-            fh.write(data)
-    except OSError as exc:
-        sys.stderr.write("cannot write output: %s\n" % exc)
-        return 1
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text + "\n")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())
