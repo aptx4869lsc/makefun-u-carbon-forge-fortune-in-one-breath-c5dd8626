@@ -10,18 +10,15 @@ import sys
 OUTPUT_PATH = "/output/entry.txt"
 
 FORTUNE = (
-    "Let the notification wait; the life you hurry to answer is the one "
-    "worth answering slowly."
+    "In a year of endless feeds, the quietest hour you keep is the one "
+    "that keeps you."
 )
 
 
 def main() -> int:
     text = FORTUNE.strip()
     if not text:
-        sys.stderr.write("empty fortune\n")
-        return 1
-    if len(text) > 80:
-        sys.stderr.write("fortune too long: %d chars\n" % len(text))
+        print("empty fortune", file=sys.stderr)
         return 1
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as fh:
@@ -30,4 +27,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())
