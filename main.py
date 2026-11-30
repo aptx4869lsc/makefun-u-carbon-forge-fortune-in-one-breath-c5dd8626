@@ -10,19 +10,21 @@ import sys
 OUTPUT_PATH = "/output/entry.txt"
 
 FORTUNE = (
-    "The screen will ask you to hurry; the wise answer is to let one true thing "
-    "finish before the next begins."
+    "Hold the pause before you answer; the screen will still be there."
 )
 
 
 def main() -> int:
-    text = FORTUNE.strip()
-    if not text:
-        print("no fortune written", file=sys.stderr)
+    text = FORTUNE
+    if len(text) < 1 or len(text) > 80:
+        print("fortune length out of range", file=sys.stderr)
+        return 1
+    if text.strip() != text:
+        print("fortune is only white space", file=sys.stderr)
         return 1
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(text + "\n")
+        fh.write(text)
     return 0
 
 
